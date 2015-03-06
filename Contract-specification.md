@@ -1,6 +1,8 @@
 # Protocol specification
 This file should act as specification to the Solidity contracts in the repository.
 
+Contracts: [WorkerDispatcher](https://github.com/dccp/zeppelin/blob/master/contracts/WorkerDispatcher.sol)
+
 ## Client worker contract (WorkAgreement)
 The contract is stored in Ethereum and is an agreement between client and worker. Workers are included right from the start of the contract. The contract is valid for a certain time period. At the end of the contract the performance of the worker is reported to the main contract.
 
@@ -41,13 +43,15 @@ When a “client worker contract” is created testers are assigned.
 A future improvement could be testers that are dynamically assigned throughout the length of the “client worker contract”.
 
 ## Main flow
-Supposed flow in the application:
+Supposed flow for the application:
 
-### Register worker
-The first thing that can happen in the network is that a Worker can register. Workers can register at any time, and as soon as they are in the main contract they are waiting for work to be assigned to them.
+### Workers register for work
+The first thing that should happen is that a Worker registers for work by communication with `WorkerDispatcher`. Workers can register at any time, and as soon as they are in the main contract they are waiting for work to be assigned to them.
 
 ### "Client worker contract"-initiation
-A Client can then query the network, requesting work to be done. The Client supplies the info needed and payment. The network responds by creating a new "client worker contract" which includes the client, the worker and the testers. By now the Worker doesn’t know that it has been assigned anything, and the client doesn’t know the IP of the worker. The Client then sends a message to the workers pubkey over Whisper notifying about the contract and requesting the IP. The "client worker contract" is initiated.
+A Client can then contact the network requesting work to be performed. The Client supplies the info needed and sends payment with the transaction. The network responds by creating a new WorkAgreement contract which includes the client, the worker and the testers. *Does it include the ether to be used as payment?* The Worker does not yet know that it has been assigned anything, and the client doesn’t know the IP of the worker. The Client then sends a message to the workers pubkey over Whisper notifying about the contract and requesting the IP. The WorkAgreement contract is initiated. *What does this mean?*.
+
+*This section should also include that both the Client and Worker must have python things running.*
 
 ### "Client worker contract"-running/closing
-The "client worker contract" now runs it course. Testers uptime and problems to this contract. When the contract is done the results are reported back to the "main contract" and the assigned worker(s) get reputation in how well they have done.
+The WorkAgreement now runs its course. When the contract is done the results are reported back to the WorkerDispatcher contract and the assigned worker(s) get reputation in how well they have done.
