@@ -15,5 +15,6 @@ On Zeppelin 1:
     $ npm start
 
 ## Docker-transfer
-Start Zeppelin on Zep 1 and Zep 2.
-Then run the script `resttest.sh` on Zep 1.
+Start Zeppelin on Zep 1 and Zep 2. (See instructions above.)
+
+To start transferring the ARM-ubuntu image, run the script `resttest.sh` on Zep 1.
